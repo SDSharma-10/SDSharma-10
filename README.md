@@ -49,3 +49,8 @@
     <img src="https://img.shields.io/badge/REPOSITORIES-SOURCE_INDEX-080c10?style=for-the-badge&logo=github&logoColor=f59e0b&labelColor=0d151f" alt="Repositories" />
   </a>
 </div>
+<br/>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/SDSharma-10/SDSharma-10/output/github-snake-dark.svg" alt="Contribution Telemetry Snake" width="100%" />
+</div>
