@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="100%" height="390">
+  <defs>
+    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#1b2836"/>
+    </pattern>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00ff66"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Whiteboard Dot-Grid Background -->
+  <rect width="920" height="390" rx="8" fill="#080c10"/>
+  <rect width="920" height="390" rx="8" fill="url(#dotGrid)"/>
+  <rect x="6" y="6" width="908" height="378" rx="6" fill="none" stroke="#223242" stroke-width="1.5" filter="url(#sketch)"/>
+
+  <!-- Header Strip -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="26" y="34" fill="#f0f6fc" font-size="14" font-weight="800" letter-spacing="1.2">// SYSTEM ARCHITECTURE SCHEMATIC (END-TO-END PRODUCTION PIPELINE)</text>
+    <text x="695" y="34" fill="#f59e0b" font-size="11" transform="rotate(-1 695 34)">* whiteboarding real systems</text>
+    <path d="M 24 44 Q 460 47 894 43" fill="none" stroke="#223242" stroke-width="1.3" filter="url(#sketch)"/>
+  </g>
+
+  <!-- Connecting Paths (Hand-Drawn Curves) -->
+  <g fill="none" stroke-width="1.8" filter="url(#sketch)">
+    <!-- 01 -> 02 -->
+    <path id="path12" d="M 282 122 C 304 118, 314 126, 334 122" stroke="#00ff66" marker-end="url(#arrowGreen)"/>
+    <!-- 02 -> 03 -->
+    <path id="path23" d="M 588 122 C 610 126, 620 118, 640 122" stroke="#38bdf8" marker-end="url(#arrowCyan)"/>
+    <!-- 03 -> 04 (curved down) -->
+    <path id="path34" d="M 768 184 C 772 212, 764 226, 768 248" stroke="#00ff66" marker-end="url(#arrowGreen)"/>
+    <!-- 04 -> 05 (right to left) -->
+    <path id="path45" d="M 638 302 C 590 298, 540 306, 488 302" stroke="#38bdf8" marker-end="url(#arrowCyan)"/>
+    <!-- 05 -> 01 feedback loop -->
+    <path id="path51" d="M 218 248 C 214 224, 222 206, 218 186" stroke="#f59e0b" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Animated Signal Packets Traveling Across Paths -->
+  <circle r="4" fill="#00ff66">
+    <animateMotion dur="1.4s" repeatCount="indefinite" path="M 282 122 C 304 118, 314 126, 334 122"/>
+  </circle>
+  <circle r="4" fill="#38bdf8">
+    <animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite" path="M 588 122 C 610 126, 620 118, 640 122"/>
+  </circle>
+  <circle r="4" fill="#00ff66">
+    <animateMotion dur="1.3s" begin="0.8s" repeatCount="indefinite" path="M 768 184 C 772 212, 764 226, 768 248"/>
+  </circle>
+  <circle r="4" fill="#38bdf8">
+    <animateMotion dur="1.6s" begin="1.1s" repeatCount="indefinite" path="M 638 302 C 590 298, 540 306, 488 302"/>
+  </circle>
+  <circle r="3.5" fill="#f59e0b">
+    <animateMotion dur="1.8s" begin="1.4s" repeatCount="indefinite" path="M 218 248 C 214 224, 222 206, 218 186"/>
+  </circle>
+
+  <!-- BOX 01: AGENTIC CONTROL PLANE -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="28" y="68" width="252" height="114" rx="6" fill="#0b1219" stroke="#00ff66" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="42" y="90" fill="#00ff66" font-size="11.5" font-weight="800">[01] AGENTIC CONTROL PLANE</text>
+    <line x1="40" y1="98" x2="266" y2="98" stroke="#1c2d3d" stroke-width="1" filter="url(#sketch)"/>
+    <text x="42" y="117" fill="#e6edf3" font-size="11">• LangGraph State Machines</text>
+    <text x="42" y="135" fill="#e6edf3" font-size="11">• Custom MCP Tool Servers</text>
+    <text x="42" y="153" fill="#e6edf3" font-size="11">• Typed Pydantic Guardrails</text>
+    <text x="42" y="171" fill="#8b949e" font-size="10">retry + human-in-loop checkpoints</text>
+    <!-- Doodle Margin Note -->
+    <text x="38" y="200" fill="#f59e0b" font-size="10" transform="rotate(-2 38 200)">↗ deterministic state, zero wrapper bloat</text>
+  </g>
+
+  <!-- BOX 02: HYBRID RETRIEVAL ENGINE -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="336" y="68" width="250" height="114" rx="6" fill="#0b1219" stroke="#38bdf8" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="350" y="90" fill="#38bdf8" font-size="11.5" font-weight="800">[02] HYBRID RAG ENGINE</text>
+    <line x1="348" y1="98" x2="572" y2="98" stroke="#1c2d3d" stroke-width="1" filter="url(#sketch)"/>
+    <text x="350" y="117" fill="#e6edf3" font-size="11">• Dense (FAISS/Qdrant) + BM25</text>
+    <text x="350" y="135" fill="#e6edf3" font-size="11">• Cross-Encoder Reranking</text>
+    <text x="350" y="153" fill="#e6edf3" font-size="11">• Strict Citation Grounding</text>
+    <text x="350" y="171" fill="#8b949e" font-size="10">pgvector + reciprocal rank fusion</text>
+    <!-- Doodle Margin Note -->
+    <text x="354" y="200" fill="#38bdf8" font-size="10" transform="rotate(1.5 354 200)">↗ evaluated via Recall@K &amp; faithfulness</text>
+  </g>
+
+  <!-- BOX 03: C++20 / RUST EXECUTION KERNEL -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="642" y="68" width="250" height="114" rx="6" fill="#0b1219" stroke="#00ff66" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="656" y="90" fill="#00ff66" font-size="11.5" font-weight="800">[03] C++20 / RUST KERNEL</text>
+    <line x1="654" y1="98" x2="878" y2="98" stroke="#1c2d3d" stroke-width="1" filter="url(#sketch)"/>
+    <text x="656" y="117" fill="#e6edf3" font-size="11">• Custom HNSW Vector Indexing</text>
+    <text x="656" y="135" fill="#e6edf3" font-size="11">• Lock-Free Ring Buffers</text>
+    <text x="656" y="153" fill="#e6edf3" font-size="11">• Zero-Copy Binary Telemetry</text>
+    <text x="656" y="171" fill="#8b949e" font-size="10">SIMD kernels + async Tokio/Axum</text>
+  </g>
+
+  <!-- BOX 04: EDGE ML & QUANTIZATION HARNESS -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="640" y="250" width="252" height="112" rx="6" fill="#0b1219" stroke="#38bdf8" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="654" y="272" fill="#38bdf8" font-size="11.5" font-weight="800">[04] ML &amp; QUANTIZED RUNTIME</text>
+    <line x1="652" y1="280" x2="878" y2="280" stroke="#1c2d3d" stroke-width="1" filter="url(#sketch)"/>
+    <text x="654" y="299" fill="#e6edf3" font-size="11">• PyTorch · ONNX · vLLM · Ollama</text>
+    <text x="654" y="317" fill="#e6edf3" font-size="11">• GGUF / AWQ 4-bit Benchmarks</text>
+    <text x="654" y="335" fill="#e6edf3" font-size="11">• VRAM &amp; tok/s Profiling</text>
+    <text x="654" y="353" fill="#8b949e" font-size="10">tuned for constrained edge GPUs</text>
+  </g>
+
+  <!-- BOX 05: TELEMETRY, EVALS & DEPLOYMENT -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="148" y="250" width="338" height="112" rx="6" fill="#0b1219" stroke="#f59e0b" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="164" y="272" fill="#f59e0b" font-size="11.5" font-weight="800">[05] OBSERVABILITY &amp; REGRESSION EVALS</text>
+    <line x1="162" y1="280" x2="472" y2="280" stroke="#1c2d3d" stroke-width="1" filter="url(#sketch)"/>
+    <text x="164" y="299" fill="#e6edf3" font-size="11">• Automated CI Eval Gates (Latency + Accuracy)</text>
+    <text x="164" y="317" fill="#e6edf3" font-size="11">• Structured Trace Spans &amp; Token Cost Audits</text>
+    <text x="164" y="335" fill="#e6edf3" font-size="11">• Dockerized Linux / Edge Hardware Targets</text>
+    <text x="164" y="353" fill="#8b949e" font-size="10">closed-loop feedback back into [01] control plane</text>
+  </g>
+
+  <!-- Feedback Loop Label -->
+  <text x="48" y="224" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" transform="rotate(-2 48 224)">eval telemetry loop ↺</text>
+</svg>
